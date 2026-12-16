@@ -40,6 +40,15 @@ class TestDataValidation(unittest.TestCase):
             ["RUN-002", "processing", "pending", -10, "Version 1"]
         ]))
 
+    def test_empty_data(self):
+        with tempfile.TemporaryDirectory() as temp:
+            input_file = Path(temp) / "input.csv"
+            output_file = Path(temp) / "output.csv"
+
+            input_file.write_text("")
+
+            self.assertFalse(validate_data(input_file, output_file))
+
 
 if __name__ == "__main__":
     unittest.main()
